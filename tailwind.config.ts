@@ -9,8 +9,9 @@ const config: Config = {
         coal: "#0c1016",       // panel background
         line: "#1c2430",       // hairlines / blueprint strokes
         gold: "#c8a15a",       // premium accent
+        cream: "#f4efe4",      // warm primary text
         fog: "#9aa7b4",        // muted text
-        bone: "#e8e6df",       // primary text
+        bone: "#e8e6df",       // secondary text
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],
@@ -22,6 +23,6 @@ const config: Config = {
     },
   },
   plugins: [],
-};
+}
 
 export default config;

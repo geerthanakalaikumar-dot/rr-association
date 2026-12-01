@@ -9,8 +9,9 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import type { SiteSettings } from "@/lib/supabase/siteSettings";
 
-export default function Hero() {
+export default function Hero({ settings }: { settings?: SiteSettings }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const clipRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -18,6 +19,14 @@ export default function Hero() {
   const edgeRef = useRef<HTMLDivElement>(null);
   const parRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
+
+  const hero = settings ?? {
+    hero_eyebrow: "BUILDING A BETTER TOMORROW",
+    hero_line1: "QUALITY",
+    hero_line2: "CONSTRUCTION",
+    hero_accent: "SOLUTIONS",
+    hero_subtitle: "Turning your vision into lasting structures with trust, precision and excellence.",
+  };
 
   // AUTOMATIC bottom-to-top reveal, ~1.8s, on load. No user interaction.
   useEffect(() => {
@@ -76,32 +85,45 @@ export default function Hero() {
   const pct = Math.round(progress * 100);
 
   return (
-    <section ref={wrapperRef} id="home" className="relative h-screen bg-ink">
-      <div className="sticky top-0 h-screen w-full overflow-hidden" onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>
-        <div className="absolute inset-0 blueprint-grid" />
+    <section ref={wrapperRef} id="home" className="relative min-h-screen bg-ink overflow-hidden">
+      <div className="sticky top-0 min-h-screen w-full overflow-hidden" onMouseMove={onMouseMove} onMouseLeave={onMouseLeave}>
+        <div className="absolute inset-0 blueprint-grid opacity-60" />
 
-        <div className="relative z-10 h-full max-w-6xl mx-auto flex flex-col justify-center gap-5 px-6 py-24 md:py-0 md:grid md:grid-cols-2 md:gap-10 md:items-center">
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col justify-center gap-8 px-6 py-20 md:grid md:grid-cols-2 md:gap-16 md:items-center md:py-0">
           {/* Copy */}
-          <div>
-            <p className="text-gold text-[10px] md:text-[11px] tracking-widest2 mb-3 md:mb-6">BUILDING A BETTER TOMORROW</p>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05]">
-              QUALITY<br />CONSTRUCTION<br />
-              <span className="text-gold">SOLUTIONS</span>
-            </h1>
-            <p className="mt-3 md:mt-6 text-fog text-sm md:text-base max-w-md leading-relaxed">
-              Turning your vision into lasting structures with trust, precision and excellence.
+          <div className="min-w-0 max-w-2xl">
+            <p className="text-gold text-[11px] md:text-xs tracking-widest2 mb-5 md:mb-8">
+              {hero.hero_eyebrow}
             </p>
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-3 mt-5 md:mt-10 px-6 md:px-8 py-3 md:py-4 border border-gold text-gold text-xs tracking-widest2 hover:bg-gold hover:text-ink transition-colors duration-500"
-            >
-              OUR PROJECTS <span aria-hidden>→</span>
-            </a>
-            <p className="mt-4 md:mt-8 text-[10px] tracking-widest2 text-fog">REVEAL PROGRESS — {pct}%</p>
+            <h1 className="font-display text-[clamp(2rem,9vw,2.5rem)] sm:text-6xl md:text-7xl leading-[1.05] sm:leading-[0.95] tracking-[-0.01em] sm:tracking-normal text-cream break-words">
+              {hero.hero_line1}
+              <br />
+              {hero.hero_line2}
+              <br />
+              <span className="text-gold">{hero.hero_accent}</span>
+            </h1>
+            <p className="mt-6 md:mt-8 text-fog text-base md:text-lg max-w-xl leading-relaxed">
+              {hero.hero_subtitle}
+            </p>
+            <div className="mt-8 md:mt-12 flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-3 px-7 md:px-9 py-4 border border-gold text-gold text-xs tracking-widest2 hover:bg-gold hover:text-ink transition-colors duration-500"
+              >
+                OUR PROJECTS <span aria-hidden>→</span>
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-3 px-7 md:px-9 py-4 border border-cream/30 text-cream text-xs tracking-widest2 hover:border-gold hover:text-gold transition-colors duration-500"
+              >
+                CONTACT US
+              </a>
+            </div>
+            <p className="mt-6 md:mt-10 text-[10px] tracking-widest2 text-fog/70">REVEAL PROGRESS — {pct}%</p>
           </div>
 
           {/* Real hospital photograph, construction reveal */}
-          <div ref={parRef} className="relative h-[34vh] sm:h-[40vh] md:h-[72vh] will-change-transform transition-transform duration-200 ease-out">
+          <div ref={parRef} className="relative h-[44vh] sm:h-[52vh] md:h-[72vh] w-full min-w-0 will-change-transform transition-transform duration-200 ease-out">
             {/* blueprint frame visible at the start */}
             <div ref={blueprintRef} className="absolute inset-0 border border-gold/20 bg-[#05070b]" />
 
@@ -110,7 +132,7 @@ export default function Hero() {
                 ref={imgRef}
                 src="/projects/hospital.jpg"
                 alt="Completed healthcare facility by RR ASSOCIATES"
-                className="absolute inset-0 w-full h-full object-contain object-center md:object-cover"
+                className="absolute inset-0 h-full w-full object-contain object-center"
               />
             </div>
 

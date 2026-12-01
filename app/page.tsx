@@ -11,15 +11,20 @@ import { Experience, Approach, CTA } from "@/components/CompanySections";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import VisitorTracker from "@/components/VisitorTracker";
+import { fetchPublicSiteSettings } from "@/lib/supabase/siteSettings";
 
-export default function Home() {
+export default async function Home() {
+  const settings = await fetchPublicSiteSettings();
+
   return (
     <main>
       <CursorGlow />
+      <VisitorTracker />
       <Navbar />
-      <Hero />
+      <Hero settings={settings} />
       <Stats />
-      <About />
+      <About intro={settings.about_intro} />
       <Services />
       <Projects />
       <Experience />
@@ -28,8 +33,8 @@ export default function Home() {
       <Process />
       <Founder />
       <WhyUs />
-      <Contact />
-      <Footer />
+      <Contact settings={settings} />
+      <Footer settings={settings} />
     </main>
   );
 }

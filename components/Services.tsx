@@ -11,28 +11,29 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-28 px-6">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-gold text-[11px] tracking-widest2 mb-4">CAPABILITIES</p>
-        <h2 className="font-display text-4xl md:text-5xl mb-16 max-w-2xl">
-          What we build, <span className="text-fog">from ground to glow.</span>
-        </h2>
+    <section id="services" className="relative py-24 px-6 blueprint-grid">
+      <div className="max-w-7xl mx-auto">
+        <div className="max-w-3xl mb-14">
+          <p className="text-gold text-[11px] tracking-widest2 mb-5">CAPABILITIES</p>
+          <h2 className="font-display text-4xl md:text-5xl leading-tight text-cream">
+            What we build, <span className="text-fog">from ground to glow.</span>
+          </h2>
+        </div>
 
-        <div className="divide-y divide-line border-y border-line">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {SERVICES.map((s) => (
             <a
               key={s.n}
               href="#contact"
-              className="group relative flex items-center gap-6 md:gap-12 py-7 transition-all duration-500 hover:pl-6"
+              className="group relative border border-line/70 bg-coal/60 p-6 md:p-8 transition-all duration-500 hover:border-gold/40 hover:-translate-y-1"
             >
-              {/* architectural marker on hover */}
-              <span className="absolute left-0 top-1/2 -translate-y-1/2 h-10 w-px bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <span className="font-display text-fog text-lg group-hover:text-gold transition-colors">{s.n}</span>
-              <h3 className="font-display text-2xl md:text-4xl flex-1 group-hover:tracking-wider transition-all duration-500">
-                {s.title}
-              </h3>
-              <p className="hidden md:block text-fog text-sm max-w-xs">{s.desc}</p>
-              <span className="text-gold opacity-0 -translate-x-3 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500">→</span>
+              <div className="flex items-start justify-between gap-6">
+                <span className="font-display text-gold/70 text-2xl group-hover:text-gold transition-colors">{s.n}</span>
+                <span className="text-gold opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500">→</span>
+              </div>
+              <h3 className="font-display text-2xl md:text-3xl mt-6 text-cream">{s.title}</h3>
+              <p className="text-fog text-sm leading-relaxed mt-4 max-w-md">{s.desc}</p>
+              <div className="mt-8 h-px w-12 bg-gold/40 group-hover:w-20 transition-all duration-500" />
             </a>
           ))}
         </div>
